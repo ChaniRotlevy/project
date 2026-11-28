@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BLL/BLL.csproj" Id="9b7c713b-6889-44e5-a8c3-0367bb9d1034" />
+  <Project Path="DAL/DAL.csproj" Id="a25221c8-a4c3-47ee-8747-9d31c22d9211" />
+  <Project Path="Entities/Entities.csproj" Id="4999553e-24ce-412e-8dc9-a2d231f7a1a2" />
+  <Project Path="project/project.csproj" />
+  <Project Path="QueueManagementWebApi/QueueManagementWebApi.csproj" Id="264b35c4-501b-4591-b9d4-de308b4ec21c" />
+</Solution>
