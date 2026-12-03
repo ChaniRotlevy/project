@@ -30,7 +30,15 @@ namespace DAL
             }
             catch (Exception ex) { Debug.WriteLine(ex.Message); return new List<User>(); }
         }
-
+        public User? GetUserById(int id)
+        {
+            try
+            {
+                using (QueueManagement ctx = new QueueManagement())
+                    return ctx.Users.Find(id);
+            }
+            catch (Exception ex) { Debug.WriteLine(ex.Message); return null; }
+        }
         public bool UpdateUser(User user)
         {
             try

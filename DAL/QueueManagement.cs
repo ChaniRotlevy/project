@@ -9,10 +9,10 @@ namespace Entities
 {
     public class QueueManagement : DbContext
     {
-        public DbSet<User> Users { get; set; }
-        public DbSet<Service> Services { get; set; }
-        public DbSet<Staff> Staffs { get; set; }
-        public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<User> Users { get; set; } = null!;
+        public DbSet<Service> Services { get; set; } = null!;
+        public DbSet<Staff> Staffs { get; set; } = null!;
+        public DbSet<Appointment> Appointments { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -1,0 +1,30 @@
+﻿<Window x:Class="QueueManagementWpf.AddAppointmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="הוספת תור" Height="380" Width="420"
+        FlowDirection="RightToLeft" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20">
+        <TextBlock Text="הוספת תור חדש" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <TextBlock Text="שם לקוח"/>
+        <TextBox x:Name="CustomerNameBox" Margin="0,4,0,10"/>
+
+        <TextBlock Text="שירות"/>
+        <ComboBox x:Name="ServiceBox" Margin="0,4,0,10">
+            <ComboBoxItem Content="ייעוץ"/>
+            <ComboBoxItem Content="פגישה"/>
+            <ComboBoxItem Content="בדיקה"/>
+        </ComboBox>
+
+        <TextBlock Text="תאריך"/>
+        <DatePicker x:Name="DateBox" Margin="0,4,0,10"/>
+
+        <TextBlock Text="הערות (אופציונלי)"/>
+        <TextBox x:Name="NotesBox" Margin="0,4,0,16"/>
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="שמירה" Width="100" Height="32" Margin="0,0,8,0" Click="SaveButton_Click"/>
+            <Button Content="הצגת כל הרשימה" Width="130" Height="32" Click="ShowListButton_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

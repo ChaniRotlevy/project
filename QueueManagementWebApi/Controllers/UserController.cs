@@ -1,8 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
-using BLL;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+﻿using BLL;
+using DTO;
+using Microsoft.AspNetCore.Mvc;
 
 namespace QueueManagementWebApi.Controllers
 {
@@ -10,77 +8,59 @@ namespace QueueManagementWebApi.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        // GET: api/<UserController>
+        private readonly UserBll _userBll = new UserBll();
+
+        // GET: api/User
         [HttpGet]
-        public ActionResult<List<User>> Get()
+        public ActionResult<List<UserDto>> Get()
         {
-            using(QueueManagement ctx = new QueueManagement())
-            { 
-                return ctx.Users.ToList(); 
-            }
+            return Ok(_userBll.GetAllUsers());
         }
 
-        // GET api/<UserController>/5
+        // GET api/User/5
         [HttpGet("{id}")]
-        public ActionResult<User> Get(int id)
+        public ActionResult<UserDto> Get(int id)
         {
-            using(QueueManagement ctx = new QueueManagement())
+            UserDto? user = _userBll.GetUserById(id);
+            if (user == null)
             {
-                User? user=ctx.Users.Find(id);
-                if (user == null)
-                {
-                    return NotFound();
-                }
-                return user;
+                return NotFound();
             }
+            return Ok(user);
         }
 
-        // POST api/<UserController>
+        // POST api/User
         [HttpPost]
-        public ActionResult<User> Post([FromBody] User user)
+        public ActionResult<UserDto> Post([FromBody] UserDto userDto)
         {
-            using(QueueManagement ctx = new QueueManagement())
+            UserDto? created = _userBll.CreateUser(userDto);
+            if (created == null)
             {
-                ctx.Users.Add(user);
-                ctx.SaveChanges();
-                return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
+                return BadRequest();
             }
+            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
         }
 
-        // PUT api/<UserController>/5
+        // PUT api/User/5
         [HttpPut("{id}")]
-        public IActionResult Put(int id, [FromBody] User user)
+        public IActionResult Put(int id, [FromBody] UserDto userDto)
         {
-            using(QueueManagement ctx = new QueueManagement())
+            if (!_userBll.UpdateUser(id, userDto))
             {
-                User? existingUser = ctx.Users.Find(id);
-                if (existingUser == null)
-                {
-                    return NotFound();
-                }
-                existingUser.Name = user.Name;
-                existingUser.Email = user.Email;
-                existingUser.Phone = user.Phone;
-                ctx.SaveChanges();
-                return NoContent();
+                return NotFound();
             }
+            return NoContent();
         }
 
-        // DELETE api/<UserController>/5
+        // DELETE api/User/5
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            using (QueueManagement ctx = new QueueManagement())
+            if (!_userBll.DeleteUser(id))
             {
-                User? exiting = ctx.Users.Find(id);
-                if (exiting == null)
-                {
-                    return NotFound();
-                }
-                ctx.Users.Remove(exiting);
-                ctx.SaveChanges();
-                return NoContent();
+                return NotFound();
             }
+            return NoContent();
         }
     }
 }
